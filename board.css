@@ -179,6 +179,7 @@ label.photo-add{display:inline-flex!important;grid-auto-flow:column;align-items:
 @media(max-width:1180px){.guide-band{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-cell:nth-child(3){border-left:0}.guide-cell:nth-child(n+3){border-top:1px solid #ffffff24}}
 .story-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .about-page a[target=_blank]{color:var(--navy);text-decoration:underline}
+.about-page a.dialog-primary{color:#fff;text-decoration:none}
 @media(max-width:860px){
  .guide-band{margin-top:40px}
  .guide-cell{padding:26px 24px}
