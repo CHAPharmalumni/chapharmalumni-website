@@ -34,7 +34,10 @@
   const isPhoto = !q && (current ? !!UI.board(current)?.photo : boards.every(b => b.photo));
   const list = document.getElementById('board-list');
   const more = document.getElementById('more-button');
-  const posts = await Store.listPosts({ boards: current ? [current] : boards.map(b => b.id), query: q });
+  // 갤러리는 활동 소식처럼 photosFrom에 적힌 게시판의 사진 있는 글도 함께 보여 준다.
+  const extra = current ? (UI.board(current)?.photosFrom || []) : [];
+  let posts = await Store.listPosts({ boards: current ? [current, ...extra] : boards.map(b => b.id), query: q });
+  if (extra.length) posts = posts.filter(p => p.board === current || p.images?.length);
   let shown = 0;
 
   const row = p => {

@@ -82,3 +82,14 @@
 
 .utility-inner{justify-content:flex-end}
 @media(max-width:600px){.utility-inner>div a:first-child{display:inline}.utility-inner>div i{display:block}}
+
+/* 위 메뉴의 하위 메뉴: 큰 메뉴에 마우스를 올리거나 Tab 키로 들어가면 펼쳐진다(2026-12-01) */
+.nav-item{position:relative}
+.nav-item>.nav-top{display:block;font-size:16px;font-weight:600;padding:30px 0;position:relative}
+.nav-item>.nav-top:after{content:'';position:absolute;bottom:19px;left:0;right:0;height:2px;background:var(--navy);transform:scaleX(0);transition:transform .2s}
+.nav-item:hover>.nav-top:after,.nav-item:focus-within>.nav-top:after,.nav-item>.nav-top[aria-current=page]:after{transform:scaleX(1)}
+.nav-sub{position:absolute;top:100%;left:50%;transform:translate(-50%,-6px);min-width:150px;background:#fff;border-top:2px solid var(--navy);box-shadow:0 12px 28px #10365126;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s linear .15s;z-index:30}
+.nav-item:hover>.nav-sub,.nav-item:focus-within>.nav-sub{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .15s,transform .15s}
+.nav-sub a{display:block;padding:9px 20px;font-size:14px;font-weight:500;color:var(--ink);text-align:center;white-space:nowrap}
+.nav-sub a:hover,.nav-sub a:focus-visible{background:var(--wash);color:var(--navy);font-weight:600}
+@media(max-width:1180px){.nav-item>.nav-top{font-size:14px}}

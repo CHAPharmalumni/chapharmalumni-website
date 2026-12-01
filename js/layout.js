@@ -19,11 +19,13 @@
   <symbol id="i-image" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="2"/><circle cx="12" cy="13" r="2.5"/><path d="m4 23 7-7 6 6 4-4 7 7"/></symbol>
 </defs></svg>`;
 
+  // 위 메뉴. 마우스를 올리면 펼쳐지는 하위 메뉴는 sub(직접 적음) 또는 group(config.js의 게시판 목록에서 만듦)으로 정한다(2026-12-01).
   const NAV = [
-    { href: 'about.html', label: '동문회 소개', key: 'about' },
-    { href: 'board.html?g=notice', label: '알림', key: 'notice' },
-    { href: 'board.html?g=alumni', label: '동문 소식', key: 'alumni' },
-    { href: SITE.groups.archive.home, label: '자료실', key: 'archive' }
+    { href: 'about.html', label: '동문회 소개', key: 'about',
+      sub: [{ href: 'about.html#greeting', label: '인사말' }, { href: 'about.html#organization', label: '운영진' }, { href: 'about.html#contact', label: '문의' }] },
+    { href: 'board.html?g=notice', label: '알림', key: 'notice', group: 'notice' },
+    { href: 'board.html?g=alumni', label: '동문 소식', key: 'alumni', group: 'alumni' },
+    { href: SITE.groups.archive.home, label: '자료실', key: 'archive', group: 'archive' }
   ];
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,7 +45,10 @@
   const tabHref = b => b.page || `board.html?g=${b.group}&b=${b.id}`;
 
   function header(active) {
-    const nav = NAV.map(n => `<a href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+    const top = n => `<a class="nav-top" href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.label}</a>`;
+    const subs = n => n.sub || SITE.boards.filter(b => b.group === n.group).map(b => ({ href: tabHref(b), label: b.name }));
+    const nav = NAV.map(top).join('');
+    const desktopNav = NAV.map(n => `<div class="nav-item">${top(n)}<div class="nav-sub">${subs(n).map(s => `<a href="${s.href}">${esc(s.label)}</a>`).join('')}</div></div>`).join('');
     return `${ICONS}
 <a class="skip-link" href="#main">본문 바로가기</a>
 ${SITE.preparing ? '<div class="preparing-bar" role="note"><div class="wrap">홈페이지를 준비하고 있습니다. 정식으로 열기 전이라 내용이 바뀔 수 있습니다.</div></div>' : ''}
@@ -51,7 +56,7 @@ ${SITE.preparing ? '<div class="preparing-bar" role="note"><div class="wrap">홈
 <div class="admin-bar" id="admin-bar" hidden></div>
 <header class="header" id="top"><div class="wrap header-inner">
   <a href="index.html" class="brand brand--alumni" aria-label="${SITE.name} 홈"><img class="alumni-emblem" src="assets/alumni-emblem-2026.png" alt="" width="559" height="559"><span class="brand-name"><strong class="brand-name-ko"><span>차 의과학대학교</span> <span>약학대학 총동문회</span></strong><span class="brand-name-en"><span>CHA University College of Pharmacy</span> <span>Alumni Association</span></span></span></a>
-  <nav class="desktop-nav" aria-label="주 메뉴">${nav}</nav>
+  <nav class="desktop-nav" aria-label="주 메뉴">${desktopNav}</nav>
   <div class="header-actions"><button class="search-button" data-open-search aria-label="사이트 검색"><svg><use href="#i-search"/></svg></button>${SITE.joinFormUrl ? `<a class="member-button" href="${SITE.joinFormUrl}" target="_blank" rel="noopener">회원가입 바로가기</a>` : `<a class="member-button" href="join.html"${active === 'join' ? ' aria-current="page"' : ''}>회원 가입 안내</a>`}<button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button></div>
 </div><nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>${nav}<a href="join.html">회원 가입 안내</a><button data-open-search>사이트 검색</button></nav></header>`;
   }
@@ -109,7 +114,7 @@ ${SITE.preparing ? '<div class="preparing-bar" role="note"><div class="wrap">홈
     Store.onAuthChange(renderAdminBar);
   }
 
-  function markNav(href){document.querySelectorAll('[aria-current=page]').forEach(a=>a.removeAttribute('aria-current'));document.querySelectorAll(`.desktop-nav a[href="${href}"],.mobile-nav a[href="${href}"]`).forEach(a=>a.setAttribute('aria-current','page'))}
+  function markNav(href){document.querySelectorAll('[aria-current=page]').forEach(a=>a.removeAttribute('aria-current'));document.querySelectorAll(`.desktop-nav .nav-top[href="${href}"],.mobile-nav a[href="${href}"]`).forEach(a=>a.setAttribute('aria-current','page'))}
   window.UI = { esc, renderBody, formatDate, param, board, tabHref, mount, markNav };
   mount();
 })();
