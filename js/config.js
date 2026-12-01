@@ -13,12 +13,13 @@ window.SITE = {
   // photo: true인 게시판은 사진 바둑판으로 보여 주고, 글에 사진이 한 장 이상 있어야 한다.
   // page: 이 값이 있는 게시판은 글 목록 대신 그 화면을 보여 주고, 글쓰기 게시판 목록에서도 뺀다(2026-11-27).
   // photosFrom: 이 게시판(갤러리) 목록에 적힌 게시판 글 가운데 사진이 있는 글도 함께 보여 준다(2026-12-01).
+  // 갤러리에서 사진을 누르면 그 글의 사진만 보여 준다(post.html?view=photos, 2026-12-01).
   boards: [
     { id: 'notice',  name: '공지사항',  group: 'notice',  tag: '공지' },
     { id: 'event',   name: '행사 안내', group: 'notice',  tag: '행사' },
-    { id: 'family',  name: '경조사',    group: 'alumni',  tag: '경조사' },
+    { id: 'activity', name: '동문회 소식', group: 'alumni', tag: '동문회' },
     { id: 'alumni',  name: '동문 소식', group: 'alumni',  tag: '동문' },
-    { id: 'activity', name: '활동 소식', group: 'alumni', tag: '활동' },
+    { id: 'family',  name: '경조사',    group: 'alumni',  tag: '경조사' },
     { id: 'gallery', name: '갤러리',    group: 'alumni',  tag: '사진', photo: true, photosFrom: ['activity'] },
     { id: 'rules',   name: '회칙·규정', group: 'archive', tag: '규정', page: 'rules.html' },
     { id: 'minutes', name: '회의 자료', group: 'archive', tag: '회의' },

@@ -250,3 +250,27 @@ label.photo-add{display:inline-flex!important;grid-auto-flow:column;align-items:
 .post-files a span{text-decoration:underline;overflow-wrap:anywhere}
 .post-files a svg{width:18px;height:18px;flex:none}
 .post-files small{color:#8b949d;white-space:nowrap;font-size:12px}
+
+/* 글 속 사진: 큰 사진 한 장 + 아래 작은 사진 목록(2026-12-01) */
+.post-gallery{padding-bottom:34px;outline:none}
+.pg-main{position:relative;margin:0;background:#0f1d29;aspect-ratio:3/2;max-height:640px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pg-open{display:block;width:100%;height:100%}
+.pg-main img{width:100%;height:100%;object-fit:contain}
+.post-gallery.is-single .pg-main{aspect-ratio:auto;max-height:none;background:none}
+.post-gallery.is-single .pg-main img{height:auto}
+.pg-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#ffffffd9;color:var(--navy);font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0004;padding-bottom:4px}
+.pg-arrow:hover{background:#fff}
+.pg-prev{left:16px}.pg-next{right:16px}
+.pg-count{position:absolute;right:14px;bottom:12px;background:#0009;color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.pg-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scroll-snap-type:x proximity}
+.pg-thumb{flex:0 0 112px;height:75px;padding:0;border:2px solid transparent;opacity:.6;scroll-snap-align:center;background:#eef2f5}
+.pg-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pg-thumb:hover{opacity:.9}
+.pg-thumb[aria-current]{border-color:var(--navy);opacity:1}
+@media(max-width:600px){.pg-arrow{width:36px;height:36px;font-size:24px}.pg-prev{left:8px}.pg-next{right:8px}.pg-thumb{flex-basis:84px;height:56px}}
+.pg-thumbs{scrollbar-width:thin;scrollbar-color:#b8c6d3 transparent}
+
+/* 갤러리에서 연 글: 사진만 */
+.is-photos-only .post-gallery{padding-top:26px}
+.pg-fulllink{margin:-14px 0 30px;text-align:right;font-size:14px}
+.pg-fulllink a{color:var(--navy);text-decoration:underline}

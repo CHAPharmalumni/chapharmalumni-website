@@ -48,7 +48,7 @@
       <span class="board-name">${UI.esc(b?.name || '')}</span>
       <span class="notice-date">${UI.formatDate(p.createdAt)}</span></a>`;
   };
-  const card = p => `<a class="photo-card" href="post.html?id=${encodeURIComponent(p.id)}">
+  const card = p => `<a class="photo-card" href="post.html?id=${encodeURIComponent(p.id)}&amp;view=photos">
       <div class="photo-thumb">${p.images?.[0] ? `<img src="${UI.esc(p.images[0])}" alt="" loading="lazy">` : '<svg><use href="#i-image"/></svg>'}</div>
       <h3>${UI.esc(p.title)}</h3><span>${UI.formatDate(p.createdAt)}${p.images?.length > 1 ? ` · 사진 ${p.images.length}장` : ''}</span></a>`;
 
