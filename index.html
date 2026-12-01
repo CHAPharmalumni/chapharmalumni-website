@@ -13,17 +13,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="carousel.css">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
 <main id="main">
-  <section class="hero hero--group" aria-labelledby="hero-title">
-    <svg class="hero-photo" xmlns="http://www.w3.org/2000/svg" viewBox="0 200 1920 561" preserveAspectRatio="xMidYMid slice" role="img" aria-label="차 의과학대학교 캠퍼스 입구 전경">
-      <image href="assets/campus-entrance.jpg" width="1920" height="800"/>
-    </svg>
-    <div class="hero-shade"></div>
-    <div class="wrap hero-inner"><h1 id="hero-title">차에서 시작된 인연,<br><span>함께 열어갈 내일.</span></h1><p class="hero-copy">배움의 시간을 넘어, 삶의 든든한 동료로.<br>차 의과학대학교 약학대학 총동문회가 함께합니다.</p><a href="about.html" class="hero-link">총동문회 소개 <span class="link-line"></span></a></div>
-    <div class="hero-bottom wrap"><span></span><span class="photo-credit">차 의과학대학교 캠퍼스</span></div>
+  <!-- 첫 화면 순환 배너(2026-12-01). 6초마다 다음 장으로 넘어간다. 움직임과 단추는 carousel.js, 모양은 carousel.css. -->
+  <section class="hero-carousel" aria-roledescription="carousel" aria-label="주요 소식">
+  <div class="hero-slides">
+    <section class="hero hero--group slide-campus is-active" aria-roledescription="slide" aria-labelledby="hero-title">
+      <svg class="hero-photo" xmlns="http://www.w3.org/2000/svg" viewBox="0 200 1920 561" preserveAspectRatio="xMidYMid slice" role="img" aria-label="차 의과학대학교 캠퍼스 입구 전경">
+        <image href="assets/campus-entrance.jpg" width="1920" height="800"/>
+      </svg>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner"><h1 id="hero-title">차에서 시작된 인연,<br><span>함께 열어갈 내일.</span></h1><p class="hero-copy">배움의 시간을 넘어, 삶의 든든한 동료로.<br>차 의과학대학교 약학대학 총동문회가 함께합니다.</p><a href="about.html" class="hero-link">총동문회 소개 <span class="link-line"></span></a></div>
+      <div class="hero-bottom wrap"><span></span><span class="photo-credit">차 의과학대학교 캠퍼스</span></div>
+    </section>
+    <section class="hero hero--group slide-founding" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true">
+      <img class="hero-photo-img" src="assets/founding-group.jpg" alt="2026년 9월 5일 창립총회에 참석한 동문 단체사진" width="2400" height="1600">
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner"><span class="hero-tag">2026. 9. 5. 창립총회</span><h2 class="founding-title">총동문회가<br><span>첫걸음을 내디뎠습니다.</span></h2><p class="hero-copy">동문 62분이 함께 회칙과 운영규정집을 인준하고<br>초대 회장과 감사를 선임했습니다.</p><a href="post.html?id=p-227fa8d39fb0" class="hero-link">창립총회 결과 보기 <span class="link-line"></span></a></div>
+    </section>
+    <section class="hero slide-poster" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true">
+      <div class="ps-sky"></div>
+      <img class="ps-leaf ps-leaf--l" src="assets/leaves-left.webp" alt="">
+      <img class="ps-leaf ps-leaf--r" src="assets/leaves-right.webp" alt="">
+      <img class="ps-campus" src="assets/campus-strip.webp" alt="">
+      <div class="ps-band"><svg class="ps-swoosh" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 420 6, 980 6, 1440 30 L1440 60 L0 60 Z" fill="#053369"/><path d="M0 40 C 420 6, 980 6, 1440 30" fill="none" stroke="#e8b64c" stroke-width="3"/></svg><span>차 의과학대학교 약학대학 총동문회</span></div>
+      <div class="wrap ps-inner">
+        <div class="ps-head">
+          <p class="ps-eyebrow">CHA PHARM ALUMNI ASSOCIATION</p>
+          <h2 class="ps-title"><small>차 의과학대학교 약학대학</small>총동문회 <b>정회원</b> 모집</h2>
+          <p class="ps-lead">동문들과 함께하는 뜻깊은 여정에 동참해 주시기 바랍니다.</p>
+          <div class="ps-buttons"><a class="ps-btn" href="https://portal.chapharmalumni.org/join/174f6856e3d347a08540250d3b7f1fe1" target="_blank" rel="noopener">가입 신청하기</a><a class="ps-btn ps-btn--line" href="post.html?id=p-617876428b0f">자세히 보기</a></div>
+        </div>
+        <div class="ps-box">
+          <div class="ps-row"><span class="ps-pill">가입·납부 기간</span><span class="ps-val">2026. 12. 1. ~ 2027. 1. 31.</span></div>
+          <div class="ps-row"><span class="ps-pill">회비</span><span class="ps-val">창립총회 직접 출석자 10만 원<br>그 밖의 동문 15만 원</span></div>
+          <div class="ps-row"><span class="ps-pill">납부 계좌</span><span class="ps-val">국민은행 592201-01-797104<small>예금주: 차의과학대학교 약학대학 총동문회</small></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="hero-controls wrap"><button type="button" class="hero-dot" aria-label="1번째 장 보기"></button><button type="button" class="hero-dot" aria-label="2번째 장 보기"></button><button type="button" class="hero-dot" aria-label="3번째 장 보기"></button><button type="button" class="hero-pause">일시정지</button></div>
   </section>
   <section class="wrap guide-band" aria-label="총동문회 안내">
     <a class="guide-cell" href="about.html"><p class="eyebrow">ABOUT US</p><h2>동문회 소개</h2><p>인사말과 운영진, 문의처를 안내합니다.</p><span class="guide-link">소개 보기</span></a>
@@ -50,4 +82,5 @@
 <script src="js/store.js"></script>
 <script src="js/layout.js"></script>
 <script src="app.js"></script>
+<script src="carousel.js"></script>
 </body></html>
