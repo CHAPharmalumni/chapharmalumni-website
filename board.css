@@ -274,3 +274,15 @@ label.photo-add{display:inline-flex!important;grid-auto-flow:column;align-items:
 .is-photos-only .post-gallery{padding-top:26px}
 .pg-fulllink{margin:-14px 0 30px;text-align:right;font-size:14px}
 .pg-fulllink a{color:var(--navy);text-decoration:underline}
+
+/* 동문회 소개 > 인사말 */
+#greeting{word-break:keep-all}
+#greeting p{text-wrap:pretty}
+.greeting-keep{white-space:nowrap}
+.greeting-lead{font-size:17px;font-weight:500;color:var(--ink)}
+.greeting-visions{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px;counter-reset:vision}
+.greeting-visions li{background:var(--wash);padding:16px 19px;counter-increment:vision}
+.greeting-visions strong{display:block;color:var(--navy);font-size:16px}
+.greeting-visions strong:before{content:counter(vision) ". "}
+.greeting-visions p{margin-top:5px}
+.about-page .greeting-sign{text-align:right;margin-top:28px;color:var(--ink)}
