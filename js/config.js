@@ -4,9 +4,9 @@ window.SITE = {
   name: '차 의과학대학교 약학대학 총동문회',
   englishName: 'CHA University College of Pharmacy Alumni Association',
 
-  // 정식으로 열기 전까지 모든 화면 맨 위에 「준비 중」 안내를 보인다. 정식으로 열 때 false로 바꾸고,
-  // HTML 6개의 <meta name="robots" content="noindex">(검색 제외 표시)도 함께 지운다.
-  preparing: true,
+  // true면 모든 화면 맨 위에 「준비 중」 안내를 보인다. 2026-12-02 부회장 결정으로 안내만 껐다.
+  // 검색 제외 표시(HTML 7개의 <meta name="robots" content="noindex">)는 정식으로 열 때 따로 지운다.
+  preparing: false,
 
   // 게시판 목록. id는 주소와 저장에 쓰이므로 한번 정하면 바꾸지 않는다(2026-11-25 메뉴 개편 때 새로 정함).
   // group: 같은 group의 게시판은 한 페이지(위 메뉴 하나)에서 탭으로 묶어 보여 준다.
