@@ -9,6 +9,9 @@
  */
 (function () {
   const cfg = SITE.supabase;
+  // 명단(editors)에 없는 계정이라 로그인이 거절되면 주소 뒤(? 또는 #)에 error가 붙어 돌아온다.
+  // Supabase 도구가 주소를 건드리기 전에 먼저 읽어 둔다(2026-12-02, schema.sql 6절).
+  const loginRejected = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1)).has('error');
   const sb = window.supabase.createClient(cfg.url, cfg.publishableKey, {
     auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
   });
@@ -68,6 +71,12 @@
   const ready = (async () => {
     const { data: { session } } = await sb.auth.getSession();
     await applySession(session);
+    if (!session && loginRejected) {
+      sessionStorage.removeItem(RETURN_KEY);
+      history.replaceState(null, '', location.pathname);
+      setTimeout(() => alert('등록된 임원 계정이 아닙니다. 글쓰기 권한이 있는 구글 계정으로 로그인해 주세요.'), 300);
+      return;
+    }
     const back = sessionStorage.getItem(RETURN_KEY);
     if (session && back) { sessionStorage.removeItem(RETURN_KEY); if (back !== location.href) location.replace(back); }
     else if (new URLSearchParams(location.search).has('code')) history.replaceState(null, '', location.pathname);
