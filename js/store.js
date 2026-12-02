@@ -177,7 +177,7 @@
       sessionStorage.setItem(RETURN_KEY, location.href);
       const { error } = await sb.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: location.origin, queryParams: { hd: 'chapharmalumni.org', prompt: 'select_account' } }
+        options: { redirectTo: location.origin, queryParams: { prompt: 'select_account' } }
       });
       if (error) { sessionStorage.removeItem(RETURN_KEY); throw fail('로그인을 시작하지 못했습니다', error); }
     },

@@ -66,7 +66,7 @@ ${SITE.preparing ? '<div class="preparing-bar" role="note"><div class="wrap">홈
 <dialog id="login-dialog" class="small-dialog" aria-labelledby="login-title"><button class="dialog-close" data-close aria-label="닫기">×</button>
   <p class="dialog-kicker">ADMIN</p><h2 class="dialog-title" id="login-title">관리자 로그인</h2>
   <form id="login-form" class="dialog-body">
-    <p>글쓰기는 등록된 임원의 동문회 구글 계정(@chapharmalumni.org)만 할 수 있습니다.</p>
+    <p>글쓰기는 등록된 임원의 구글 계정만 할 수 있습니다.</p>
     <p class="form-error" id="login-error" role="alert"></p>
     <button class="dialog-primary google-button" type="submit">Google 계정으로 로그인</button>
   </form>

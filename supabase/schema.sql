@@ -258,3 +258,34 @@ create policy "files: 허용 계정만 올리기" on storage.objects
 drop policy if exists "files: 허용 계정만 지우기" on storage.objects;
 create policy "files: 허용 계정만 지우기" on storage.objects
   for delete to authenticated using (bucket_id = 'files' and (select public.is_editor()));
+
+-------------------------------------------------------------------------------
+-- 6. 가입 전 명단 확인 (2026-12-02 추가)
+--    구글 로그인이 개인 Gmail도 받도록 「외부」로 바뀌어, 구글 단계에서는 아무 계정이나 통과한다.
+--    그래서 Supabase가 새 사용자를 만들기 직전에 이 함수를 불러, editors 표에 없는 이메일이면
+--    사용자를 만들지 않는다(로그인도 안 되고 이메일 기록도 남지 않는다).
+--    연결: 관리 화면 Authentication → Auth Hooks → Before User Created → 이 함수(Postgres).
+--    이미 만들어진 사용자에게는 적용되지 않는다. 명단에서 뺀 사람은 Authentication → Users에서도 지운다.
+--    근거: Supabase 문서 「Before User Created Hook」 · 「Auth Hooks」(2026-12-02 확인)
+-------------------------------------------------------------------------------
+create or replace function public.hook_only_editors_signup(event jsonb)
+returns jsonb
+language plpgsql
+as $$
+begin
+  if exists (select 1 from public.editors e where e.email = lower(event->'user'->>'email')) then
+    return '{}'::jsonb;
+  end if;
+  return jsonb_build_object('error', jsonb_build_object(
+    'http_code', 403, 'message', '등록된 임원 계정이 아닙니다.'));
+end;
+$$;
+grant usage on schema public to supabase_auth_admin;
+grant execute on function public.hook_only_editors_signup(jsonb) to supabase_auth_admin;
+revoke execute on function public.hook_only_editors_signup(jsonb) from authenticated, anon, public;
+
+-- 이 함수만 editors 표를 읽을 수 있게 한다. 방문자 · 로그인한 사람은 지금처럼 읽지 못한다.
+grant select on public.editors to supabase_auth_admin;
+drop policy if exists "editors: 가입 확인 함수만 읽기" on public.editors;
+create policy "editors: 가입 확인 함수만 읽기" on public.editors
+  for select to supabase_auth_admin using (true);
