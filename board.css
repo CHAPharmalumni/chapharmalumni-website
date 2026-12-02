@@ -286,3 +286,4 @@ label.photo-add{display:inline-flex!important;grid-auto-flow:column;align-items:
 .greeting-visions strong:before{content:counter(vision) ". "}
 .greeting-visions p{margin-top:5px}
 .about-page .greeting-sign{text-align:right;margin-top:28px;color:var(--ink)}
+@media(min-width:861px){#greeting .greeting-s{display:inline-block}}
